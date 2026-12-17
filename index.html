@@ -1,377 +1,478 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Portfolio Web3 / Blockchain / Crypto" />
-  <title>Portfolio Web3 — EL</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Tailwind config: pakai class-based dark mode
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { 
-            sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"] 
-          },
-        }
-      }
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    /* Smooth reveal */
-    .reveal {opacity:0; transform:translateY(12px); transition:all .6s ease}
-    .reveal.show {opacity:1; transform:none}
-    .gradient-text {background: linear-gradient(90deg,#14b8a6,#6366f1); -webkit-background-clip:text; background-clip:text; color:transparent}
-  </style>
-</head>
-<body class="bg-white text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
-  <!-- Header / Navbar -->
-  <header class="sticky top-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-      <a href="#home" class="font-semibold tracking-tight">Lisa Suprapto</a>
-      <nav class="hidden md:flex gap-6 text-sm">
-        <a href="#home" class="hover:text-teal-600">Home</a>
-        <a href="#skills" class="hover:text-teal-600">Skill</a>
-        <a href="#projects" class="hover:text-teal-600">Project</a>
-        <!--<a href="#achievements" class="hover:text-teal-600">Pencapaian</a>-->
-        <a href="#community" class="hover:text-teal-600">Community</a>
-        <a href="#contact" class="hover:text-teal-600">Contact</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <!-- Tombol Toggle -->
-        <button id="themeBtn" class="inline-flex items-center rounded-xl px-3 py-1.5 text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-          🌙
-        </button>
-        <a href="#contact" class="hidden sm:inline-flex items-center rounded-xl px-3.5 py-1.5 text-sm font-medium bg-teal-600 text-white hover:bg-teal-500">Contact</a>
-      </div>
-    </div>
-  </header>
-  <!-- Hero -->
-<section id="home" class="relative">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-    <div class="grid md:grid-cols-2 gap-10 items-center">
-      
-      <div class="reveal">
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
-          Building the Future <span class="gradient-text">Web3</span>
-        </h1>
-        <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          Blockchain developer/enthusiast focusing on airdrops, deploying smart contracts, 
-          and Web3 NFT/token/IDO minting. Interested in all aspects of the blockchain world.
-          And I became one of the teams in the crypto telegram group (Game-Fi Indonesia)
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="#projects" 
-             class="rounded-xl px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90">
-            View Projects
-          </a>
-          <a href="#contact" 
-             class="rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-            Contact
-          </a>
-        </div>
-        <div class="mt-6 text-sm text-slate-500 dark:text-slate-400">
-          Wallet: <span class="font-mono">hallogoogle.eth</span>
-        </div>
-      </div>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="EL — a crypto enthusiast playing around with AI. Portfolio of AI agents, DeFi tools, and Web3 dApps." />
+<title>EL — Web3 & AI Agents Portfolio</title>
+<script>
+  // default: dark + English. Apply saved prefs before paint.
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.lang = localStorage.getItem('lang') || 'en';
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --y:#ffde59; --p:#ff90e8; --c:#6ee7ff; --l:#a3e635; --o:#ff8a4c; }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#121214; --surface:#1b1b1f; --ink:#f3efe3; --fg:#e7e3d8; --muted:#a8a49a; --dotc:rgba(243,239,227,.09);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg:#fff8e7; --surface:#ffffff; --ink:#111111; --fg:#111111; --muted:#4b4b4b; --dotc:rgba(17,17,17,.14);
+  }
+  body { font-family:"Space Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--fg); transition:background .3s,color .3s; }
+  .mono { font-family:"JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace; }
+  .t-m { color:var(--muted); } .t-ink { color:var(--ink); }
+  .bd { border-color:var(--ink); }
+  .dots { background-image:radial-gradient(var(--dotc) 1.2px, transparent 1.4px); background-size:20px 20px; }
 
-      <div class="reveal">
-        <div class="relative aspect-[4/3] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-          <div class="absolute inset-0 bg-gradient-to-br from-teal-400/20 via-indigo-400/10 to-fuchsia-400/20"></div>
-          <div class="absolute inset-6 rounded-xl bg-white/70 dark:bg-slate-900/70 backdrop-blur p-6 flex flex-col justify-between">
-            <div>
-              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Short Stack</p>
-              <ul class="text-sm grid grid-cols-2 gap-y-1">
-                <li>Solidity</li>
-                <li>Html / PHP / </li>
-                <li>CSS / JavaScript</li>
-                <li>Photoshop / CorelDraw / Indesign</li>
-                <li>Filmora / Adobe Flash</li>
-                <li>IPFS / Pinata</li>
-                <li>Docker / CI</li>
-              </ul>
+  /* neo-brutal box: in dark the hard shadow takes the card accent, in light it's black */
+  .bx { --acc:var(--l); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--sh); background:var(--surface); }
+  [data-theme="dark"] .bx { --sh:var(--acc); }
+  [data-theme="light"] .bx { --sh:#111; }
+  .bx-sm { box-shadow:3px 3px 0 var(--sh); border-width:2.5px; }
+  .bx-h { transition:transform .15s, box-shadow .15s; }
+  .bx-h:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--sh); }
+  .btn:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--sh); }
+  /* colored fill: solid accent in light, dark surface + accent title in dark */
+  [data-theme="light"] .fill { background:var(--acc); color:#111; }
+  .acc-t { color:var(--acc); } [data-theme="light"] .fill .acc-t { color:#111; }
+  .acc-bg { background:var(--acc); color:#111; }
+  .y{--acc:var(--y)} .p{--acc:var(--p)} .c{--acc:var(--c)} .l{--acc:var(--l)} .o{--acc:var(--o)}
+
+  /* terminal is always dark */
+  .term { background:#0a0d0c; color:#c8d3cc; }
+  .term .tb { border-bottom:2px solid #1f2b24; }
+  .caret::after { content:"█"; margin-left:2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .pulse { animation:pulse 1.6s ease-in-out infinite; } @keyframes pulse { 50% { opacity:.35; } }
+  .log-line { animation:fadein .35s both; } @keyframes fadein { from { opacity:0; transform:translateY(4px); } }
+  .marquee { animation:mq 26s linear infinite; } @keyframes mq { to { transform:translateX(-50%); } }
+  .spin { animation:spin 14s linear infinite; } @keyframes spin { to { transform:rotate(360deg); } }
+  .reveal { opacity:0; transform:translateY(20px) rotate(-.6deg); transition:opacity .5s, transform .5s cubic-bezier(.3,1.4,.5,1); }
+  .reveal.show { opacity:1; transform:none; }
+  .seg[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .shot { cursor:zoom-in; }
+  .hl { background:var(--p); color:#111; padding:0 .25em; border:3px solid var(--ink); display:inline-block; }
+  dialog::backdrop { background:rgba(0,0,0,.85); }
+  @media (prefers-reduced-motion: reduce) { .marquee,.spin,.pulse { animation:none; } .reveal { opacity:1; transform:none; } }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 border-b-[3px] bd" style="background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#home" class="mono font-bold text-sm sm:text-base whitespace-nowrap">el<span style="color:var(--l)">@</span>agents<span class="t-m">:~$</span><span class="caret" style="color:var(--l)"></span></a>
+    <nav class="hidden lg:flex gap-5 font-bold text-sm">
+      <a href="#agents" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav.agents">Agents</a>
+      <a href="#apps" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav.apps">Apps</a>
+      <a href="#projects" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav.skills">Skills</a>
+      <a href="#community" class="hover:underline decoration-[3px] underline-offset-4" data-i18n="nav.community">Community</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="bx bx-sm flex mono text-xs font-bold" role="group" aria-label="Language">
+        <button class="seg lang px-2 py-1" data-lang="en" aria-pressed="true">EN</button>
+        <button class="seg lang px-2 py-1" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <button id="themeBtn" class="bx bx-sm y btn w-9 h-9 grid place-items-center" aria-label="Toggle dark / light">
+        <svg id="icoSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="icoMoon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="#contact" class="hidden sm:inline-block bx bx-sm y btn acc-bg px-3 py-1.5 font-bold text-sm" data-i18n="nav.hire">Hire me ✌️</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="dots">
+  <div class="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center">
+    <div>
+      <span class="inline-block bx bx-sm l acc-bg px-3 py-1 text-xs font-bold mono -rotate-2"><span class="pulse">●</span> <span data-i18n="hero.badge">3 AI AGENTS ONLINE</span></span>
+      <p class="mono text-xs t-m mt-6">$ whoami</p>
+      <h1 class="mt-2 text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight" data-i18n="hero.title">Hi, I'm <span class="hl rotate-1">EL</span> 👋<br>Just a crypto enthusiast <span class="underline decoration-[var(--c)] decoration-[10px] underline-offset-[6px]">playing around with AI</span>.</h1>
+      <p class="mono mt-5 text-base sm:text-lg font-bold" style="color:var(--l)">&gt; <span id="typed" class="caret"></span></p>
+      <p class="mt-5 max-w-xl text-base sm:text-lg font-medium t-m" data-i18n="hero.desc">Blockchain developer &amp; enthusiast focused on airdrops, smart contract deployment, and Web3 NFT/token/IDO minting — now building agents that <b class="t-ink">read charts</b>, <b class="t-ink">farm liquidity</b>, and <b class="t-ink">produce YouTube videos</b> on their own. Also part of the team behind the <b class="t-ink">Game-Fi Indonesia</b> Telegram community.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#agents" class="btn bx bx-h y acc-bg px-5 py-3 font-bold" data-i18n="hero.cta1">See the agents →</a>
+        <a href="#projects" class="btn bx bx-h p px-5 py-3 font-bold" data-i18n="hero.cta2">View projects</a>
+      </div>
+      <p class="mono mt-6 text-xs t-m">Tangerang, ID · remote/hybrid</p>
+    </div>
+
+    <!-- terminal with stickers -->
+    <div class="relative mt-6 lg:mt-0">
+      <div class="bx c term mono text-xs rotate-1">
+        <div class="tb px-4 py-2.5 flex items-center justify-between">
+          <span class="flex gap-1.5"><i class="w-3 h-3 rounded-full bg-[#ff5f57] border-2 border-black"></i><i class="w-3 h-3 rounded-full bg-[#febc2e] border-2 border-black"></i><i class="w-3 h-3 rounded-full bg-[#28c840] border-2 border-black"></i></span>
+          <span class="text-[#6b7c72]">htop — el-agents</span><span id="clock" class="text-[#6b7c72]">--:--:--</span>
+        </div>
+        <table class="w-full">
+          <thead class="text-[#6b7c72]"><tr class="text-left"><th class="px-4 py-2 font-normal">PID</th><th class="font-normal">AGENT</th><th class="font-normal">STATUS</th><th class="font-normal text-right pr-4">CPU</th></tr></thead>
+          <tbody>
+            <tr class="border-t-2 border-[#1f2b24]"><td class="px-4 py-2 text-[#6b7c72]">0x01</td><td class="text-[#ffde59] font-bold">CHRONOS</td><td class="text-[#a3e635]">● watching</td><td class="text-right pr-4 cpu">12%</td></tr>
+            <tr class="border-t-2 border-[#1f2b24]"><td class="px-4 py-2 text-[#6b7c72]">0x02</td><td class="text-[#ff90e8] font-bold">MORPHEUS</td><td class="text-[#a3e635]">● farming</td><td class="text-right pr-4 cpu">34%</td></tr>
+            <tr class="border-t-2 border-[#1f2b24]"><td class="px-4 py-2 text-[#6b7c72]">0x03</td><td class="text-[#6ee7ff] font-bold">APOLLO</td><td class="text-[#ff8a4c]">◐ rendering</td><td class="text-right pr-4 cpu">71%</td></tr>
+          </tbody>
+        </table>
+        <div id="heroLog" class="px-4 py-3 border-t-2 border-[#1f2b24] space-y-1.5 h-[150px] overflow-hidden"></div>
+      </div>
+      <div class="absolute -top-5 -left-3 sm:-left-6 bx bx-sm y acc-bg px-3 py-1.5 text-xs sm:text-sm font-bold -rotate-6">BTC 1D: BEARISH 📉</div>
+      <div class="absolute -bottom-5 right-4 bx bx-sm l acc-bg px-3 py-1.5 text-xs sm:text-sm font-bold rotate-3" data-i18n="hero.sticker">Kata Nenek uploaded ✅</div>
+      <svg class="absolute -top-12 -right-4 sm:-right-10 w-24 h-24 spin hidden sm:block" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><circle cx="50" cy="50" r="47" fill="#ff90e8" stroke="#111" stroke-width="3"/><text font-size="11" font-weight="700" fill="#111" font-family="monospace"><textPath href="#circ">AI AGENTS • WEB3 • AUTOMATION • </textPath></text></svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y-[3px] bd py-3 overflow-hidden -rotate-1 scale-[1.03]" style="background:var(--ink);color:var(--bg)">
+  <div class="marquee flex gap-8 w-max whitespace-nowrap font-bold text-lg uppercase mono">
+    <span>Chronos ✦</span><span>Morpheus ✦</span><span>Apollo ✦</span><span>DLMM Dashboard ✦</span><span>Nabung Crypto ✦</span><span>Solidity ✦</span><span>Solana ✦</span><span>Gemini ✦</span><span>Telegram Bot ✦</span><span>Muse ✦</span>
+    <span>Chronos ✦</span><span>Morpheus ✦</span><span>Apollo ✦</span><span>DLMM Dashboard ✦</span><span>Nabung Crypto ✦</span><span>Solidity ✦</span><span>Solana ✦</span><span>Gemini ✦</span><span>Telegram Bot ✦</span><span>Muse ✦</span>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<section id="agents" class="max-w-6xl mx-auto px-4 py-20 scroll-mt-16">
+  <p class="mono text-xs t-m">$ ls ./agents --running</p>
+  <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight"><span data-i18n="agents.title">The Agent Squad</span> <span class="inline-block rotate-12">⚡</span></h2>
+  <p class="mt-2 font-medium t-m" data-i18n="agents.sub">Three agents, three Greek gods — each with one job, none of them ever sleep.</p>
+
+  <div class="mt-12 grid md:grid-cols-2 gap-8">
+
+    <!-- CHRONOS -->
+    <article class="reveal bx y fill md:col-span-2 overflow-hidden">
+      <div class="mono text-xs px-5 py-2 border-b-[3px] bd flex justify-between font-bold"><span>chronos.py</span><span><span class="pulse">●</span> RUNNING</span></div>
+      <div class="grid lg:grid-cols-[1fr_1.2fr] gap-8 p-6">
+        <div class="flex flex-col">
+          <div class="flex justify-between items-start"><span class="text-5xl">⏳</span><span class="bx bx-sm px-2 py-0.5 text-xs font-bold mono" style="background:var(--surface);color:var(--fg)">#01</span></div>
+          <h3 class="mt-4 text-4xl font-bold acc-t">CHRONOS</h3>
+          <p class="font-bold">Multi-Timeframe BTC Intelligence</p>
+          <p class="mt-3 font-medium" data-i18n="ch.desc">Watches the BTC chart non-stop on a configurable timeframe, analyzes it with AI vision, and automatically ships a full <b>PDF analysis report</b> every time a candle closes.</p>
+          <ul class="mt-4 space-y-1.5 text-sm font-medium">
+            <li>▸ <span data-i18n="ch.f1">Higher-timeframe confirmation (e.g. 1D confirmed by 1W)</span></li>
+            <li>▸ <span data-i18n="ch.f2">Bias score −100…+100, confidence &amp; LONG/SHORT plan</span></li>
+            <li>▸ <span data-i18n="ch.f3">Auto Entry, Stop-Loss, TP1 &amp; TP2 on the chart</span></li>
+            <li>▸ <span data-i18n="ch.f4">EMA 20/50/200, Bollinger Bands, RSI 14 &amp; MACD</span></li>
+            <li>▸ <span data-i18n="ch.f5">Gemini AI with automatic fallback model on timeout</span></li>
+          </ul>
+          <div class="mt-5 flex items-center gap-3 flex-wrap">
+            <span class="mono text-xs font-bold">timeframe:</span>
+            <div class="bx bx-sm flex mono text-xs font-bold" style="color:var(--fg)" role="group" aria-label="timeframe">
+              <button class="seg tf px-3 py-1" data-tf="1h" aria-pressed="false">1H</button>
+              <button class="seg tf px-3 py-1" data-tf="4h" aria-pressed="false">4H</button>
+              <button class="seg tf px-3 py-1" data-tf="1d" aria-pressed="true">1D</button>
             </div>
-            <div class="text-xs text-slate-500">
-              Ready to collaborate to build decentralized protocols & products.
-            </div>
+            <span class="mono text-xs font-bold">📄 <span id="tfOut">BTCUSDT_1d.pdf</span></span>
+          </div>
+          <div class="mt-auto pt-5 flex flex-wrap gap-2 text-[11px] mono font-bold">
+            <span class="border-2 bd px-2 py-0.5">Python</span><span class="border-2 bd px-2 py-0.5">Gemini Vision</span><span class="border-2 bd px-2 py-0.5">Binance API</span><span class="border-2 bd px-2 py-0.5">TradingView</span><span class="border-2 bd px-2 py-0.5">PDF Report</span>
           </div>
         </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Skills -->
-<section id="skills" class="border-t border-slate-200 dark:border-slate-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Skill</h2>
-    <div class="grid md:grid-cols-2 gap-8 reveal">
-      <div>
-        <h3 class="font-semibold mb-3">Smart Contract Development</h3>
-        <div class="flex flex-wrap gap-2 text-sm">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Solidity</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">ERC20/721/1155</span>
+        <div class="space-y-4 min-w-0">
+          <div class="bx bx-sm overflow-hidden bg-white -rotate-1"><img src="img/chronos-pdf.jpg" alt="CHRONOS PDF report — BTCUSDT 1D analysis" class="shot w-full" loading="lazy" /></div>
+          <div class="bx bx-sm overflow-hidden rotate-1"><img src="img/chronos-terminal.jpg" alt="CHRONOS running in terminal" class="shot w-full" loading="lazy" /></div>
         </div>
       </div>
-      <div>
-        <h3 class="font-semibold mb-3">dApp & Frontend</h3>
-        <div class="flex flex-wrap gap-2 text-sm">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Html</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">PHP</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">JS</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">CSS</span>
-        </div>
-      </div>
-      <div>
-        <h3 class="font-semibold mb-3">Blockchain</h3>
-        <div class="flex flex-wrap gap-2 text-sm">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Ethereum</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">BNB Chain</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Polygon</span>
-        </div>
-      </div>
-      <div>
-        <h3 class="font-semibold mb-3">Infra & DevOps</h3>
-        <div class="flex flex-wrap gap-2 text-sm">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Solidity</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Docker</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">GitHub Actions</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">VPS/Linux</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </article>
 
-<!-- Projects -->
-<section id="projects" class="border-t border-slate-200 dark:border-slate-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <div class="flex items-end justify-between gap-4 mb-6">
-      <h2 class="text-2xl sm:text-3xl font-bold">Project</h2>
-      <div class="flex items-center gap-2 text-sm">
-        <label class="text-slate-500">Filter:</label>
-        <select id="filter" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5">
-          <option value="all">All</option>
-          <option value="nft">NFT</option>
-          <option value="defi">Web3</option>
-          <option value="infra">Form</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="projectGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <!-- Card Template 1 -->
-      <article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-sm transition" data-tags="nft">
-        <img 
-          src="https://github.com/hallosayael/EL-Portfolio/blob/main/img/nft.jpg?raw=true" 
-          alt="NFT Minting dApp Preview" 
-          class="rounded-xl w-full h-48 object-cover mb-4"
-        />
-        <div class="text-xs uppercase tracking-wider text-slate-500">NFT</div>
-        <h3 class="mt-1 text-lg font-semibold">NFT Minting dApp</h3>
-      </article>
-
-      <!-- Card Template 2 -->
-      <article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-sm transition" data-tags="web3">
-        <img 
-          src="https://github.com/hallosayael/EL-Portfolio/blob/main/img/web3.jpg?raw=true" 
-          alt="WEB3 IDO/Pre-sale Preview" 
-          class="rounded-xl w-full h-48 object-cover mb-4"
-        />
-        <div class="text-xs uppercase tracking-wider text-slate-500">WEB3</div>
-        <h3 class="mt-1 text-lg font-semibold">WEB3 IDO/Pre-sale Token</h3>
-      </article>
-
-      <!-- Card Template 3 -->
-      <article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-sm transition" data-tags="form">
-        <img 
-          src="https://github.com/hallosayael/EL-Portfolio/blob/main/img/form.jpg?raw=true" 
-          alt="FORM IDO/Pre-sale Preview" 
-          class="rounded-xl w-full h-48 object-cover mb-4"
-        />
-        <div class="text-xs uppercase tracking-wider text-slate-500">FORM WEB3</div>
-        <h3 class="mt-1 text-lg font-semibold">FORM IDO/Pre-sale Token</h3>
-      </article>
-
-    </div>
-  </div>
-</section>
-<!-- Achievements -->
-<!--<section id="achievements" class="border-t border-slate-200 dark:border-slate-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Pencapaian</h2>
-    <ul class="space-y-4 reveal">
-      <li class="flex items-start gap-3">
-        <span class="mt-1">🏆</span>
-        <div><strong>Juara/Finalis</strong> di [Hackathon/Bootcamp] — proyek [nama] (tahun)</div>
-      </li>
-      <li class="flex items-start gap-3">
-        <span class="mt-1">🧩</span>
-        <div>Kontributor di <strong>[DAO/Project]</strong> (PR merged, proposal, atau tooling)</div>
-      </li>
-      <li class="flex items-start gap-3">
-        <span class="mt-1">✍️</span>
-        <div>Artikel/Tutorial di <strong>[Medium/GitHub/Dev.to]</strong> — topik [judul]</div>
-      </li>
-    </ul>
-  </div>
-</section>-->
-
-<!-- Community -->
-<section id="community" class="border-t border-slate-200 dark:border-slate-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Community & Networking</h2>
-    <div class="grid md:grid-cols-2 gap-6 reveal">
-      
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
-        <h3 class="font-semibold mb-2">Membership</h3>
-        <ul class="list-disc list-inside text-sm space-y-1">
-          <li>Game-Fi Indonesia [Telegram]</li>
-          <li>Airdrop Finder [Telegram]</li>
-          <li>Cupang Venture [Telegram]</li>
-          <li>Bang Pateng | Airdrop [Telegram]</li>
-          <li>Tomket Lovers Airdrop [Telegram]</li>
-          <li>Node Farmers [Discord]</li>
-          <li>And other ongoing airdrop project groups [Telegram/Discord]</li>
+    <!-- MORPHEUS -->
+    <article class="reveal bx p fill overflow-hidden flex flex-col">
+      <div class="mono text-xs px-5 py-2 border-b-[3px] bd flex justify-between font-bold"><span>morpheus.ts</span><span><span class="pulse">●</span> RUNNING</span></div>
+      <div class="p-6 flex-1 flex flex-col">
+        <div class="flex justify-between items-start"><span class="text-5xl">🦎</span><span class="bx bx-sm l acc-bg px-2 py-0.5 text-xs font-bold -rotate-3 mono" data-i18n="mo.badge">UPGRADED!</span></div>
+        <h3 class="mt-4 text-4xl font-bold acc-t">MORPHEUS</h3>
+        <p class="font-bold">Adaptive DLMM Liquidity Agent</p>
+        <p class="mt-3 font-medium" data-i18n="mo.desc">An existing DLMM bot I upgraded into a <b>hybrid AI agent</b>. Like the shape-shifting god, it picks its own strategy from each token's character and the narrative in play — and reports everything to <b>Telegram</b>.</p>
+        <ul class="mt-4 space-y-1.5 text-sm font-medium">
+          <li>▸ <span data-i18n="mo.f1">Hybrid mode: Spot / Curve / Bid-Ask chosen by AI</span></li>
+          <li>▸ <span data-i18n="mo.f2">All-gates screening: fee/TVL, volume trend, volatility</span></li>
+          <li>▸ <span data-i18n="mo.f3">AI Advisor note with risk flags &amp; smart-wallet check</span></li>
         </ul>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
-        <h3 class="font-semibold mb-2">Topics of Interest</h3>
-        <div class="flex flex-wrap gap-2 text-sm">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">DeFi</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">NFT</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Node</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border">Testnet/Mainnet/Retro</span>
+        <div class="mt-4 bx bx-sm mono text-xs p-3 space-y-1.5" style="color:var(--fg)">
+          <div class="flex justify-between font-bold"><span>token</span><span id="mTok">$BONK</span></div>
+          <div class="flex justify-between font-bold"><span data-i18n="mo.nar">narrative</span><span id="mNar">memecoin 🐶</span></div>
+          <div class="flex justify-between font-bold"><span data-i18n="mo.str">strategy</span><span id="mStr" class="px-2" style="background:var(--ink);color:var(--bg)">Bid-Ask</span></div>
+        </div>
+        <div class="mt-5 bx bx-sm overflow-hidden max-h-[320px] relative">
+          <img src="img/morpheus-telegram.jpg" alt="MORPHEUS Telegram report with AI Advisor note" class="shot w-full object-cover object-top" loading="lazy" />
+          <span class="absolute bottom-2 right-2 bx bx-sm y acc-bg text-[10px] font-bold px-2 py-0.5 mono pointer-events-none">📨 Telegram</span>
+        </div>
+        <div class="mt-auto pt-5 flex flex-wrap gap-2 text-[11px] mono font-bold">
+          <span class="border-2 bd px-2 py-0.5">Solana</span><span class="border-2 bd px-2 py-0.5">Meteora DLMM</span><span class="border-2 bd px-2 py-0.5">LLM</span><span class="border-2 bd px-2 py-0.5">Telegram Bot</span>
         </div>
       </div>
+    </article>
 
+    <!-- APOLLO -->
+    <article class="reveal bx c fill overflow-hidden flex flex-col">
+      <div class="mono text-xs px-5 py-2 border-b-[3px] bd flex justify-between font-bold"><span>apollo.skill</span><span>◐ RENDERING</span></div>
+      <div class="p-6 flex-1 flex flex-col">
+        <div class="flex justify-between items-start"><span class="text-5xl">🎬</span><span class="bx bx-sm px-2 py-0.5 text-xs font-bold mono" style="background:var(--surface);color:var(--fg)">#03</span></div>
+        <h3 class="mt-4 text-4xl font-bold acc-t">APOLLO</h3>
+        <p class="font-bold">Autonomous Animation Studio</p>
+        <p class="mt-3 font-medium" data-i18n="ap.desc">The leader of the <b>Muses</b>. I handed two YouTube channels to this agent — it builds the animated videos and auto-uploads them on the agreed release schedule. Powered by custom skills I wrote + Muse.</p>
+        <ul class="mt-4 space-y-1.5 text-sm font-medium">
+          <li>▸ <span data-i18n="ap.f1">Script → animation → render, end-to-end</span></li>
+          <li>▸ <span data-i18n="ap.f2">Scheduled auto-upload for 2 channels</span></li>
+          <li>▸ <span data-i18n="ap.f3">Custom skills built on top of Muse</span></li>
+        </ul>
+        <div class="mt-4 grid grid-cols-[110px_1fr] sm:grid-cols-[130px_1fr] gap-4 items-start">
+          <div class="bx bx-sm overflow-hidden max-h-[300px]"><img src="img/apollo-katanenek.jpg" alt="Kata Nenek YouTube channel — animated Shorts produced by APOLLO" class="shot w-full object-cover object-top" loading="lazy" /></div>
+          <div class="space-y-3">
+            <div class="bx bx-sm p-3" style="color:var(--fg)">
+              <div class="mono text-[10px] t-m">CHANNEL 01</div>
+              <div class="font-bold">Kata Nenek</div>
+              <div class="text-xs t-m" data-i18n="ap.kn">Indonesian superstitions (pamali) debunked with logic &amp; humor — animated Shorts.</div>
+              <a href="https://www.youtube.com/@KataNenekOfficial" target="_blank" rel="noopener" class="mono text-xs font-bold underline">@KataNenekOfficial ↗</a>
+            </div>
+            <div class="bx bx-sm p-3" style="color:var(--fg)">
+              <div class="mono text-[10px] t-m">CHANNEL 02</div>
+              <div class="font-bold">Torn Down Lab</div>
+              <div class="text-xs t-m" data-i18n="ap.ch2d">Animated videos — produced &amp; uploaded on schedule by APOLLO.</div>
+              <a href="https://www.youtube.com/@TornDownLab" target="_blank" rel="noopener" class="mono text-xs font-bold underline">@TornDownLab ↗</a>
+            </div>
+            <div class="bx bx-sm l acc-bg px-3 py-2 flex justify-between text-xs font-bold mono"><span data-i18n="ap.next">next upload</span><span id="countdown">02:14:09</span></div>
+          </div>
+        </div>
+        <div class="mt-auto pt-5 flex flex-wrap gap-2 text-[11px] mono font-bold">
+          <span class="border-2 bd px-2 py-0.5">Muse</span><span class="border-2 bd px-2 py-0.5">Custom Skills</span><span class="border-2 bd px-2 py-0.5">YouTube API</span><span class="border-2 bd px-2 py-0.5">Scheduler</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps" class="border-y-[3px] bd dots scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-4 py-20">
+    <p class="mono text-xs t-m">$ ls ./apps --deployed</p>
+    <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight"><span data-i18n="apps.title">Live Web Apps</span> <span style="color:var(--l)">↗</span></h2>
+    <div class="mt-10 grid md:grid-cols-2 gap-8">
+      <article class="reveal bx bx-h l p-6 flex flex-col">
+        <div class="bx bx-sm overflow-hidden h-72 bg-[#0d1117]"><img src="img/dlmm-ai-wallet.jpg" alt="DLMM Dashboard — AI wallet analysis" class="shot w-full h-full object-cover object-top" loading="lazy" /></div>
+        <div class="mt-5 flex items-center justify-between gap-3"><h3 class="text-2xl font-bold">DLMM Dashboard</h3><span class="bx bx-sm l acc-bg px-2 py-0.5 text-[11px] font-bold mono">SOLANA · AI</span></div>
+        <p class="mt-2 font-medium t-m" data-i18n="dl.desc">Check the closed DLMM positions of any Solana wallet with PnL in SOL. Includes an <b class="t-ink">AI Wallet Analyzer</b> that explains win rate, fees vs. impermanent loss, best &amp; worst pairs — with actionable suggestions.</p>
+        <a href="https://dashboard.dlmm.my.id/" target="_blank" rel="noopener" class="mt-auto pt-5 mono font-bold underline decoration-[3px] underline-offset-4">dashboard.dlmm.my.id ↗</a>
+      </article>
+      <article class="reveal bx bx-h p p-6 flex flex-col">
+        <div class="bx bx-sm overflow-hidden h-72 bg-white"><img src="img/nabungcrypto.jpg" alt="Nabung Crypto Pro — assets page" class="shot w-full h-full object-cover object-top" loading="lazy" /></div>
+        <div class="mt-5 flex items-center justify-between gap-3"><h3 class="text-2xl font-bold">Nabung Crypto Pro</h3><span class="bx bx-sm p acc-bg px-2 py-0.5 text-[11px] font-bold mono">WEB2 · DCA</span></div>
+        <p class="mt-2 font-medium t-m" data-i18n="nc.desc">A portfolio &amp; DCA tracker for crypto savers. Record transactions, track average buy price, floating &amp; realized P/L for BTC, ETH, SOL, BNB, SUI and PAXG, plan DCA goals, and import/export CSV.</p>
+        <a href="https://nabungcrypto.vercel.app/" target="_blank" rel="noopener" class="mt-auto pt-5 mono font-bold underline decoration-[3px] underline-offset-4">nabungcrypto.vercel.app ↗</a>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact" class="border-t border-slate-200 dark:border-slate-800">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Contact</h2>
-    <div class="grid md:grid-cols-2 gap-8 items-start reveal">
-      
-      <div>
-        <p class="text-slate-600 dark:text-slate-300">
-         Open to collaboration, freelance, or full-time work.
-         Please contact me through the following channels:
-        </p>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <a href="mailto:cha.icha@gmail.com" 
-             class="rounded-xl px-4 py-2 bg-teal-600 text-white hover:bg-teal-500">
-            Email
-          </a>
-          <a href="https://github.com/hallosayael" 
-             class="rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/lisa-suprapto-89b5b2a9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
-             class="rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-            LinkedIn
-          </a>
-          <a href="https://farcaster.xyz/hallosayael" 
-             class="rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-            Farcaster
-          </a>
-          <a href="https://x.com/hallo_sayael" 
-             class="rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900">
-            X
-          </a>
-        </div>
-        <div class="mt-4 text-sm text-slate-500 dark:text-slate-400">
-          Location: Tangerang, Indonesia • Work preferences: Remote/Hybrid
-        </div>
+<!-- PROJECTS (legacy) -->
+<section id="projects" class="max-w-6xl mx-auto px-4 py-20 scroll-mt-16">
+  <p class="mono text-xs t-m">$ git log --oneline ./web3</p>
+  <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight"><span data-i18n="pr.title">Web3 Origins</span> 🧬</h2>
+    <div class="bx bx-sm flex mono text-xs font-bold" role="group" aria-label="Filter">
+      <button class="seg flt px-3 py-1" data-f="all" aria-pressed="true">All</button>
+      <button class="seg flt px-3 py-1" data-f="nft" aria-pressed="false">NFT</button>
+      <button class="seg flt px-3 py-1" data-f="web3" aria-pressed="false">Web3</button>
+      <button class="seg flt px-3 py-1" data-f="form" aria-pressed="false">Form</button>
+    </div>
+  </div>
+  <div id="projectGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <article class="reveal bx bx-h y p-4" data-tags="nft">
+      <div class="border-[3px] bd overflow-hidden h-48"><img src="img/nft.jpg" alt="NFT Minting dApp preview" class="shot w-full h-full object-cover" loading="lazy" /></div>
+      <div class="mt-4 mono text-[11px] t-m">a3f9c1e · NFT</div>
+      <h3 class="mt-1 text-xl font-bold">NFT Minting dApp</h3>
+      <p class="mt-1 text-xs mono t-m">Solidity · ERC-721 · IPFS/Pinata</p>
+    </article>
+    <article class="reveal bx bx-h c p-4" data-tags="web3">
+      <div class="border-[3px] bd overflow-hidden h-48"><img src="img/web3.jpg" alt="WEB3 IDO/Pre-sale preview" class="shot w-full h-full object-cover" loading="lazy" /></div>
+      <div class="mt-4 mono text-[11px] t-m">7b21d04 · WEB3</div>
+      <h3 class="mt-1 text-xl font-bold">WEB3 IDO/Pre-sale Token</h3>
+      <p class="mt-1 text-xs mono t-m">ERC-20 · Smart Contract · dApp</p>
+    </article>
+    <article class="reveal bx bx-h o p-4" data-tags="form">
+      <div class="border-[3px] bd overflow-hidden h-48"><img src="img/form.jpg" alt="FORM IDO/Pre-sale preview" class="shot w-full h-full object-cover" loading="lazy" /></div>
+      <div class="mt-4 mono text-[11px] t-m">e88a2f7 · FORM WEB3</div>
+      <h3 class="mt-1 text-xl font-bold">FORM IDO/Pre-sale Token</h3>
+      <p class="mt-1 text-xs mono t-m">Web3 Form · Wallet Connect</p>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="max-w-6xl mx-auto px-4 pb-20 scroll-mt-16">
+  <p class="mono text-xs t-m">$ cat skills.json</p>
+  <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight" data-i18n="sk.title">Skills &amp; Toolbox</h2>
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="reveal bx p fill p-5"><div class="mono text-xs font-bold acc-t">// ai-agents · NEW</div><h3 class="mt-1 text-lg font-bold">AI Agents &amp; Automation</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">LLM / Gemini</span><span class="border-2 bd px-2.5 py-0.5">Custom Skills</span><span class="border-2 bd px-2.5 py-0.5">Muse</span><span class="border-2 bd px-2.5 py-0.5">Telegram Bot</span><span class="border-2 bd px-2.5 py-0.5">Python</span></div></div>
+    <div class="reveal bx y p-5"><div class="mono text-xs font-bold acc-t">// smart-contracts</div><h3 class="mt-1 text-lg font-bold">Smart Contract Development</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">Solidity</span><span class="border-2 bd px-2.5 py-0.5">ERC20/721/1155</span></div></div>
+    <div class="reveal bx c p-5"><div class="mono text-xs font-bold acc-t">// frontend</div><h3 class="mt-1 text-lg font-bold">dApp &amp; Frontend</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">HTML</span><span class="border-2 bd px-2.5 py-0.5">PHP</span><span class="border-2 bd px-2.5 py-0.5">JavaScript</span><span class="border-2 bd px-2.5 py-0.5">CSS</span><span class="border-2 bd px-2.5 py-0.5">Tailwind</span></div></div>
+    <div class="reveal bx l p-5"><div class="mono text-xs font-bold acc-t">// blockchain</div><h3 class="mt-1 text-lg font-bold">Blockchain</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">Ethereum</span><span class="border-2 bd px-2.5 py-0.5">BNB Chain</span><span class="border-2 bd px-2.5 py-0.5">Polygon</span><span class="border-2 bd px-2.5 py-0.5">Solana</span><span class="border-2 bd px-2.5 py-0.5">IPFS / Pinata</span></div></div>
+    <div class="reveal bx o p-5"><div class="mono text-xs font-bold acc-t">// infra</div><h3 class="mt-1 text-lg font-bold">Infra &amp; DevOps</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">Docker / CI</span><span class="border-2 bd px-2.5 py-0.5">GitHub Actions</span><span class="border-2 bd px-2.5 py-0.5">VPS / Linux</span><span class="border-2 bd px-2.5 py-0.5">Vercel</span></div></div>
+    <div class="reveal bx p p-5"><div class="mono text-xs font-bold acc-t">// creative</div><h3 class="mt-1 text-lg font-bold">Design &amp; Media</h3>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm font-medium"><span class="border-2 bd px-2.5 py-0.5">Photoshop</span><span class="border-2 bd px-2.5 py-0.5">CorelDraw</span><span class="border-2 bd px-2.5 py-0.5">InDesign</span><span class="border-2 bd px-2.5 py-0.5">Filmora</span><span class="border-2 bd px-2.5 py-0.5">Adobe Flash</span></div></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="max-w-6xl mx-auto px-4 pb-20 scroll-mt-16">
+  <p class="mono text-xs t-m">$ whois --community</p>
+  <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight" data-i18n="co.title">Community &amp; Networking</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-8">
+    <div class="reveal bx y p-6">
+      <h3 class="text-xl font-bold">Membership</h3>
+      <ul class="mt-4 space-y-2.5 font-medium">
+        <li class="flex justify-between gap-3"><b>Game-Fi Indonesia</b><span class="bx bx-sm y acc-bg mono text-[11px] font-bold px-2" data-i18n="co.team">TEAM · Telegram</span></li>
+        <li class="flex justify-between gap-3"><span>Airdrop Finder</span><span class="mono text-xs t-m">Telegram</span></li>
+        <li class="flex justify-between gap-3"><span>Cupang Venture</span><span class="mono text-xs t-m">Telegram</span></li>
+        <li class="flex justify-between gap-3"><span>Bang Pateng | Airdrop</span><span class="mono text-xs t-m">Telegram</span></li>
+        <li class="flex justify-between gap-3"><span>Tomket Lovers Airdrop</span><span class="mono text-xs t-m">Telegram</span></li>
+        <li class="flex justify-between gap-3"><span>Node Farmers</span><span class="mono text-xs t-m">Discord</span></li>
+        <li class="flex justify-between gap-3"><span data-i18n="co.other">And other ongoing airdrop project groups</span><span class="mono text-xs t-m whitespace-nowrap">TG / Discord</span></li>
+      </ul>
+    </div>
+    <div class="reveal bx c p-6 flex flex-col">
+      <h3 class="text-xl font-bold">Topics of Interest</h3>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+        <span class="bx bx-sm p acc-bg px-3 py-1">DeFi</span><span class="bx bx-sm y acc-bg px-3 py-1">NFT</span><span class="bx bx-sm c acc-bg px-3 py-1">Node</span><span class="bx bx-sm l acc-bg px-3 py-1">Testnet / Mainnet / Retro</span><span class="bx bx-sm o acc-bg px-3 py-1">AI Agents</span><span class="bx bx-sm p acc-bg px-3 py-1">DLMM / LP</span>
       </div>
-
-     <!-- <form class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <div>
-          <label class="text-sm">Nama</label>
-          <input type="text" 
-                 class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" 
-                 placeholder="Nama kamu"/>
-        </div>
-        <div>
-          <label class="text-sm">Email</label>
-          <input type="email" 
-                 class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" 
-                 placeholder="you@example.com"/>
-        </div>
-        <div>
-          <label class="text-sm">Pesan</label>
-          <textarea rows="4" 
-                    class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2" 
-                    placeholder="Tulis pesan singkat…"></textarea>
-        </div>
-        <button type="button" 
-                onclick="alert('Form demo. Hubungi via email/DM ya!')" 
-                class="w-full rounded-xl px-4 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900">
-          Send
-        </button>
-        <p class="text-xs text-slate-500">
-          *Form ini bersifat demo. Ubah action sesuai backend kamu (Formspree/EmailJS/Next API).
-        </p>
-      </form>-->
-
+      <div class="mt-auto pt-8 grid grid-cols-3 gap-4 text-center">
+        <div class="bx bx-sm y p-3"><div class="text-3xl font-bold">3</div><div class="text-xs mono t-m">AI AGENTS</div></div>
+        <div class="bx bx-sm p p-3"><div class="text-3xl font-bold">2</div><div class="text-xs mono t-m">WEB APPS</div></div>
+        <div class="bx bx-sm l p-3"><div class="text-3xl font-bold">2</div><div class="text-xs mono t-m" data-i18n="co.yt">YT CHANNELS</div></div>
+      </div>
     </div>
   </div>
 </section>
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-sm flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>© <span id="year"></span> Lisa Suprapto | Portfolio Web3.</div>
-      <div class="flex items-center gap-3">
-        <a href="#home" class="underline">Back to TOP</a>
-      </div>
+
+<!-- CONTACT -->
+<section id="contact" class="max-w-6xl mx-auto px-4 pb-16 scroll-mt-16">
+  <div class="bx l fill p-8 sm:p-14">
+    <p class="mono text-xs font-bold">$ ping EL</p>
+    <h2 class="mt-3 text-4xl sm:text-6xl font-bold tracking-tight leading-none" data-i18n="ct.title">Got an agent idea?<br><span class="acc-t">Let's build it.</span> 🫵</h2>
+    <p class="mt-4 font-bold" data-i18n="ct.desc">Open to collaboration, freelance, or full-time work · Tangerang, Indonesia · Remote/Hybrid</p>
+    <div class="mt-8 flex flex-wrap gap-4" style="color:var(--fg)">
+      <a href="mailto:cha.icha@gmail.com" class="btn bx bx-h y acc-bg px-5 py-3 font-bold">✉️ Email</a>
+      <a href="https://github.com/hallosayael" target="_blank" rel="noopener" class="btn bx bx-h px-5 py-3 font-bold">GitHub</a>
+      <a href="https://www.linkedin.com/in/lisa-suprapto-89b5b2a9" target="_blank" rel="noopener" class="btn bx bx-h c px-5 py-3 font-bold">LinkedIn</a>
+      <a href="https://farcaster.xyz/hallosayael" target="_blank" rel="noopener" class="btn bx bx-h p px-5 py-3 font-bold">Farcaster</a>
+      <a href="https://x.com/hallo_sayael" target="_blank" rel="noopener" class="btn bx bx-h o px-5 py-3 font-bold">X</a>
     </div>
+  </div>
+  <footer class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs mono font-bold t-m">
+    <span>© <span id="year"></span> EL · Portfolio Web3 &amp; AI Agents</span>
+    <a href="#home" class="underline" data-i18n="ft.top">Back to top ↑</a>
   </footer>
+</section>
 
-  <script>
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear()
+<!-- lightbox -->
+<dialog id="lightbox" class="bg-transparent p-0 max-w-[95vw] max-h-[94vh]">
+  <img id="lbImg" alt="" class="max-w-[95vw] max-h-[88vh] border-[3px] border-white" />
+  <p id="lbCap" class="text-center text-xs text-white mt-2 mono"></p>
+</dialog>
 
-    // Theme toggle (dark / light)
-    const themeBtn = document.getElementById('themeBtn')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const saved = localStorage.getItem('theme')
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-    if (saved === 'dark' || (!saved && prefersDark)) {
-      document.documentElement.classList.add('dark')
-      themeBtn.textContent = '☀️'
-    }
+  /* ---------- i18n: English is the default (taken from the HTML), Indonesian below ---------- */
+  const ID = {
+    'nav.agents':'Agent', 'nav.apps':'Aplikasi', 'nav.projects':'Proyek', 'nav.skills':'Skill', 'nav.community':'Komunitas', 'nav.hire':'Rekrut saya ✌️',
+    'hero.badge':'3 AI AGENT ONLINE',
+    'hero.title':'Halo, saya <span class="hl rotate-1">EL</span> 👋<br>Anak crypto antusias yang lagi <span class="underline decoration-[var(--c)] decoration-[10px] underline-offset-[6px]">main-main sama AI</span>.',
+    'hero.desc':'Blockchain developer &amp; enthusiast yang fokus pada airdrop, deploy smart contract, dan minting NFT/token/IDO Web3 — kini membangun agent yang <b class="t-ink">membaca chart</b>, <b class="t-ink">farming likuiditas</b>, dan <b class="t-ink">memproduksi video YouTube</b> sendiri. Juga bagian dari tim komunitas Telegram <b class="t-ink">Game-Fi Indonesia</b>.',
+    'hero.cta1':'Lihat agent-nya →', 'hero.cta2':'Lihat proyek', 'hero.sticker':'Kata Nenek ter-upload ✅',
+    'agents.title':'Skuad Agent', 'agents.sub':'Tiga agent, tiga dewa Yunani — masing-masing punya satu tugas, dan tidak ada yang pernah tidur.',
+    'ch.desc':'Memantau chart BTC tanpa henti di timeframe yang bisa disetting, menganalisanya dengan AI vision, lalu otomatis membuat <b>laporan analisa PDF</b> lengkap setiap kali candle ditutup.',
+    'ch.f1':'Konfirmasi timeframe lebih besar (mis. 1D dikonfirmasi 1W)', 'ch.f2':'Skor bias −100…+100, tingkat keyakinan &amp; rencana LONG/SHORT',
+    'ch.f3':'Level Entry, Stop-Loss, TP1 &amp; TP2 otomatis di chart', 'ch.f4':'EMA 20/50/200, Bollinger Bands, RSI 14 &amp; MACD', 'ch.f5':'Gemini AI dengan model cadangan otomatis saat timeout',
+    'mo.badge':'DI-UPGRADE!',
+    'mo.desc':'Bot DLMM yang sudah ada, saya upgrade menjadi <b>AI agent hybrid</b>. Seperti dewa pengubah wujud, ia memilih strategi sendiri sesuai karakter token dan narasi yang sedang terjadi — lalu melaporkan semuanya ke <b>Telegram</b>.',
+    'mo.f1':'Mode hybrid: Spot / Curve / Bid-Ask dipilih oleh AI', 'mo.f2':'Screening all-gates: fee/TVL, tren volume, volatilitas', 'mo.f3':'Catatan AI Advisor dengan risk flag &amp; cek smart wallet',
+    'mo.nar':'narasi', 'mo.str':'strategi',
+    'ap.desc':'Pemimpin para <b>Muse</b>. Dua channel YouTube saya serahkan ke agent ini — ia membangun video animasinya dan meng-upload otomatis sesuai jadwal tayang yang disepakati. Ditenagai custom skill buatan saya + Muse.',
+    'ap.f1':'Naskah → animasi → render, end-to-end', 'ap.f2':'Upload terjadwal otomatis untuk 2 channel', 'ap.f3':'Custom skill dibangun di atas Muse',
+    'ap.kn':'Membedah pamali &amp; kebiasaan orang Indonesia dengan logika dan humor — Shorts animasi.',
+    'ap.ch2d':'Video animasi — diproduksi &amp; di-upload sesuai jadwal oleh APOLLO.', 'ap.next':'upload berikutnya',
+    'apps.title':'Web App yang Sudah Live',
+    'dl.desc':'Cek posisi DLMM yang sudah ditutup dari wallet Solana mana pun dengan PnL dalam SOL. Dilengkapi <b class="t-ink">AI Wallet Analyzer</b> yang menjelaskan win rate, fee vs. impermanent loss, pair terbaik &amp; terburuk — plus saran yang bisa langsung dipraktikkan.',
+    'nc.desc':'Tracker portofolio &amp; DCA untuk penabung crypto. Catat transaksi, pantau harga beli rata-rata, P/L floating &amp; realized untuk BTC, ETH, SOL, BNB, SUI dan PAXG, rencanakan target DCA, serta import/export CSV.',
+    'pr.title':'Awal Mula Web3', 'sk.title':'Skill &amp; Perkakas', 'co.title':'Komunitas &amp; Jaringan',
+    'co.team':'TIM · Telegram', 'co.other':'Dan grup proyek airdrop lain yang sedang berjalan', 'co.yt':'CHANNEL YT',
+    'ct.title':'Punya ide agent?<br><span class="acc-t">Ayo kita bangun.</span> 🫵',
+    'ct.desc':'Terbuka untuk kolaborasi, freelance, maupun full-time · Tangerang, Indonesia · Remote/Hybrid',
+    'ft.top':'Kembali ke atas ↑'
+  };
+  const EN = {}; $$('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
+  const ROLES = { en:['AI Agent Builder','Web3 Developer','DLMM Farmer','Automation Nerd'], id:['Pembuat AI Agent','Web3 Developer','Petani DLMM','Pecinta Otomasi'] };
+  const MORPH = { en:[['$BONK','memecoin 🐶','Bid-Ask'],['$JUP','DeFi blue-chip 🪐','Spot'],['$AI16Z','AI agents 🤖','Curve']],
+                  id:[['$BONK','memecoin 🐶','Bid-Ask'],['$JUP','DeFi blue-chip 🪐','Spot'],['$AI16Z','AI agent 🤖','Curve']] };
+  let lang = document.documentElement.lang === 'id' ? 'id' : 'en', ri = 0, ci = 0, del = false;
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l; localStorage.setItem('lang', l);
+    $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (l === 'id' && ID[k]) ? ID[k] : EN[k]; });
+    $$('.lang').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    ri = 0; ci = 0; del = false;
+  }
+  $$('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-    themeBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark')
-      localStorage.setItem('theme', isDark ? 'dark' : 'light')
-      themeBtn.textContent = isDark ? '☀️' : '🌙'
-    })
+  /* ---------- theme (default dark) ---------- */
+  const paintIcon = () => { const light = document.documentElement.dataset.theme === 'light'; $('#icoSun').classList.toggle('hidden', light); $('#icoMoon').classList.toggle('hidden', !light); };
+  $('#themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); paintIcon(); });
+  paintIcon();
 
-    // Reveal on scroll
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show') })
-    }, { threshold: 0.14 })
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+  /* ---------- typing ---------- */
+  const typed = $('#typed');
+  (function tick() { const w = ROLES[lang][ri % ROLES[lang].length]; typed.textContent = w.slice(0, ci);
+    if (!del && ci < w.length) ci++; else if (del && ci > 0) ci--; else { del = !del; if (!del) ri++; }
+    setTimeout(tick, del ? 40 : (ci === w.length ? 1500 : 85)); })();
 
-    // Simple project filter
-    const filter = document.getElementById('filter')
-    const cards = Array.from(document.querySelectorAll('#projectGrid article'))
-    filter.addEventListener('change', () => {
-      const v = filter.value
-      cards.forEach(c => {
-        const ok = v === 'all' || (c.dataset.tags || '').includes(v)
-        c.style.display = ok ? '' : 'none'
-      })
-    })
-  </script>
+  /* ---------- hero terminal ---------- */
+  const now = () => new Date().toLocaleTimeString('en-GB');
+  setInterval(() => { $('#clock').textContent = now(); $$('.cpu').forEach(c => c.textContent = (5 + Math.random() * 80 | 0) + '%'); }, 1000);
+  const LOGS = [
+    '<span class="text-[#ffde59]">[chronos]</span> BTCUSDT 1d candle closed → analyzing…',
+    '<span class="text-[#ffde59]">[chronos]</span> bias <span class="text-[#ff6b6b]">BEARISH</span> (−48.9) · plan SHORT',
+    '<span class="text-[#ffde59]">[chronos]</span> PDF → reports/BTCUSDT_1d.pdf ✓',
+    '<span class="text-[#ff90e8]">[morpheus]</span> screening · volume trend ACCELERATING',
+    '<span class="text-[#ff90e8]">[morpheus]</span> narrative AI 🔥 → strategy Bid-Ask',
+    '<span class="text-[#ff90e8]">[morpheus]</span> tg ➜ AI Advisor note sent',
+    '<span class="text-[#6ee7ff]">[apollo]</span> Kata Nenek · scene 14/22 rendered',
+    '<span class="text-[#6ee7ff]">[apollo]</span> Torn Down Lab · upload scheduled 19:00 WIB'];
+  let li = 0; const heroLog = $('#heroLog');
+  setInterval(() => { const d = document.createElement('div'); d.className = 'log-line'; d.innerHTML = `<span class="text-[#6b7c72]">${now()}</span> ${LOGS[li++ % LOGS.length]}`;
+    heroLog.appendChild(d); while (heroLog.children.length > 6) heroLog.firstChild.remove(); }, 1700);
+
+  /* ---------- agent widgets ---------- */
+  $$('.tf').forEach(b => b.addEventListener('click', () => { $$('.tf').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#tfOut').textContent = `BTCUSDT_${b.dataset.tf}.pdf`; }));
+  let mi = 0; setInterval(() => { mi = (mi + 1) % 3; ['mTok','mNar','mStr'].forEach((id, k) => $('#' + id).textContent = MORPH[lang][mi][k]); }, 2000);
+  let t = 2 * 3600 + 14 * 60 + 9; setInterval(() => { t = t > 0 ? t - 1 : 86399;
+    $('#countdown').textContent = [t / 3600 | 0, (t % 3600) / 60 | 0, t % 60].map(n => String(n).padStart(2, '0')).join(':'); }, 1000);
+
+  /* ---------- project filter ---------- */
+  $$('.flt').forEach(b => b.addEventListener('click', () => { $$('.flt').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('#projectGrid article').forEach(c => c.style.display = (b.dataset.f === 'all' || c.dataset.tags === b.dataset.f) ? '' : 'none'); }));
+
+  /* ---------- lightbox ---------- */
+  const lb = $('#lightbox');
+  $$('.shot').forEach(img => img.addEventListener('click', () => { $('#lbImg').src = img.src; $('#lbCap').textContent = img.alt; lb.showModal(); }));
+  lb.addEventListener('click', () => lb.close());
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .1 });
+  $$('.reveal').forEach(el => io.observe(el));
+  $('#year').textContent = new Date().getFullYear();
+  setLang(lang);
+</script>
 </body>
 </html>
